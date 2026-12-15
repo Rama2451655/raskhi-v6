@@ -1,0 +1,19 @@
+<!-- Add these to your AndroidManifest.xml (your zip did not include the manifest). -->
+
+<!-- 1) Permissions, next to your other <uses-permission> lines. Add xmlns:tools to <manifest> if it is missing. -->
+<uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" tools:ignore="ProtectedPermissions" />
+<uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" tools:ignore="ProtectedPermissions" />
+
+<!-- 2) Inside <application>: the Quick Settings tile "Rakshi pause". -->
+<service
+    android:name=".service.RakshiPauseTileService"
+    android:exported="true"
+    android:icon="@android:drawable/ic_media_pause"
+    android:label="Rakshi pause"
+    android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+    <intent-filter>
+        <action android:name="android.service.quicksettings.action.QS_TILE" />
+    </intent-filter>
+</service>
+
+<!-- The notification button needs nothing extra: it talks to RiyaVoiceForegroundService, which is already declared. -->
